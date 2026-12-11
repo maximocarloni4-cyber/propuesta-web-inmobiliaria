@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propiedades en venta y alquiler en Zavalla y la región | Leandro Saita</title>
+  <meta name="description" content="Buscá casas, departamentos, terrenos, campos y locales en venta y alquiler en Zavalla, Pérez, Roldán, Funes, Rosario, Piñero e Ibarlucea. Filtrá por precio, ambientes y zona.">
+  <link rel="canonical" href="https://maximocarloni4-cyber.github.io/propuesta-web-inmobiliaria/full/propiedades.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Leandro Saita Propiedades">
+  <meta property="og:title" content="Propiedades en Zavalla y la región | Leandro Saita">
+  <meta property="og:description" content="Casas, terrenos, campos y departamentos en venta y alquiler.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1598228723793-52759bba239c?auto=format&fit=crop&w=1200&h=630&q=70">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17324D">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="propiedades">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Propiedades</span></nav>
+        <h1 id="list-title">Propiedades</h1>
+        <p id="list-sub">Casas, lotes, campos y departamentos en Zavalla y la región.</p>
+      </div>
+    </div>
+
+    <div class="wrap listing">
+      <aside class="filters" id="filters" aria-label="Filtros">
+        <div class="filters__head">
+          <h2>Filtrar</h2>
+          <button class="filters__close" type="button" aria-label="Cerrar filtros"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <form id="filter-form">
+          <fieldset class="fgroup">
+            <legend>Operación</legend>
+            <div class="pills">
+              <label><input type="radio" name="op" value="" checked><span>Todas</span></label>
+              <label><input type="radio" name="op" value="venta"><span>Venta</span></label>
+              <label><input type="radio" name="op" value="alquiler"><span>Alquiler</span></label>
+              <label><input type="radio" name="op" value="temporario"><span>Temporario</span></label>
+            </div>
+          </fieldset>
+          <div class="fgroup field">
+            <label for="f-type">Tipo de propiedad</label>
+            <select class="select" id="f-type" name="type">
+              <option value="">Todos</option>
+              <option value="casa">Casa</option>
+              <option value="departamento">Departamento</option>
+              <option value="ph">PH</option>
+              <option value="terreno">Terreno o lote</option>
+              <option value="campo">Campo</option>
+              <option value="local">Local</option>
+            </select>
+          </div>
+          <div class="fgroup field">
+            <label for="f-zone">Zona</label>
+            <select class="select" id="f-zone" name="zone"><option value="">Todas</option></select>
+          </div>
+          <fieldset class="fgroup">
+            <legend>Precio</legend>
+            <div class="pills pills--sm">
+              <label><input type="radio" name="cur" value="USD" checked><span>USD</span></label>
+              <label><input type="radio" name="cur" value="ARS"><span>Pesos</span></label>
+            </div>
+            <div class="range">
+              <label class="sr-only" for="f-min">Precio mínimo</label>
+              <input class="input" id="f-min" name="min" type="number" inputmode="numeric" min="0" placeholder="Desde">
+              <label class="sr-only" for="f-max">Precio máximo</label>
+              <input class="input" id="f-max" name="max" type="number" inputmode="numeric" min="0" placeholder="Hasta">
+            </div>
+          </fieldset>
+          <fieldset class="fgroup">
+            <legend>Ambientes</legend>
+            <div class="pills pills--sm">
+              <label><input type="radio" name="rooms" value="" checked><span>Todos</span></label>
+              <label><input type="radio" name="rooms" value="1"><span>1+</span></label>
+              <label><input type="radio" name="rooms" value="2"><span>2+</span></label>
+              <label><input type="radio" name="rooms" value="3"><span>3+</span></label>
+              <label><input type="radio" name="rooms" value="4"><span>4+</span></label>
+            </div>
+          </fieldset>
+          <div class="fgroup field">
+            <label for="f-m2">Superficie total mínima (m²)</label>
+            <input class="input" id="f-m2" name="m2" type="number" inputmode="numeric" min="0" placeholder="Ej.: 300">
+          </div>
+          <div class="fgroup field">
+            <label for="f-q">Palabra clave</label>
+            <input class="input" id="f-q" name="q" type="search" placeholder="Calle, barrio, pileta…">
+          </div>
+          <button class="btn btn--ghost btn--block" type="reset">Limpiar filtros</button>
+          <button class="btn btn--primary btn--block filters__apply" type="button">Ver resultados</button>
+        </form>
+      </aside>
+
+      <section class="results" aria-labelledby="list-title">
+        <div class="toolbar">
+          <p class="toolbar__count" id="count" aria-live="polite"></p>
+          <div class="toolbar__right">
+            <button class="btn btn--ghost btn--sm filters-open" type="button" aria-controls="filters"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Filtros</button>
+            <label class="sr-only" for="sort">Ordenar</label>
+            <select class="select select--sm" id="sort">
+              <option value="recent">Más recientes</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="m2-desc">Mayor superficie</option>
+            </select>
+            <div class="seg" role="group" aria-label="Vista">
+              <button type="button" data-view="grid" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Grilla</button>
+              <button type="button" data-view="map" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.1 5.55a2 2 0 0 0 1.8 0l3.65-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.27a2 2 0 0 1-1.8 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.65 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9L8.1 3.45a2 2 0 0 1 1.8 0z"/><path d="M15 5.76v15M9 3.24v15"/></svg>Mapa</button>
+            </div>
+          </div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="grid" id="results"></div>
+        <div class="map" id="map" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/listing.js"></script>
+</body>
+</html>
