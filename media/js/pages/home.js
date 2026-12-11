@@ -33,6 +33,6 @@
   document.getElementById('zones').innerHTML = order.map(function (name) {
     var z = D.zones.find(function (x) { return x.name === name; });
     var n = props.filter(function (p) { return p.zone === name; }).length;
-    return '<a class="zone" href="propiedades.html?zone=' + encodeURIComponent(name) + '"><img src="' + z.image + '" alt="" loading="lazy"><div><b>' + name + '</b><span>' + n + ' propiedades</span></div></a>';
+    return '<a class="zone" href="propiedades.html?zone=' + encodeURIComponent(name) + '"><img src="' + z.image + '" alt="" loading="lazy" width="800" height="600"><div><b>' + name + '</b><span>' + n + ' propiedades</span></div></a>';
   }).join('');
 })();

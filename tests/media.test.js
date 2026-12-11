@@ -26,7 +26,7 @@ for (const f of pages) {
     assert.doesNotMatch(h, /application\/ld\+json/, 'el JSON-LD es de la Full');
     assert.doesNotMatch(h, /class="cartel"|id="wizard"|data-view="map"/, 'funciones de la Full');
     for (const m of h.matchAll(/href="([a-z]+\.html)/g)) assert.ok(pages.includes(m[1]), f + ' enlaza a ' + m[1]);
-    for (const m of h.matchAll(/src="(js\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(dir, m[1])), f + ' carga ' + m[1]);
+    for (const m of h.matchAll(/src="(js\/[^"?]+)/g)) assert.ok(fs.existsSync(path.join(dir, m[1])), f + ' carga ' + m[1]);
   });
 }
 

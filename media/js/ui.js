@@ -155,13 +155,38 @@
       '<a class="wa-float" href="' + LS.whatsappLink(A.phone, 'Hola Leandro, te escribo desde la web.') + '" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">' + icon('wa') + '</a>';
   }
 
+  // Leaflet se descarga recién cuando un mapa está por aparecer en pantalla.
+  var leafletP;
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (!leafletP) leafletP = new Promise(function (res, rej) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(css);
+      var js = document.createElement('script');
+      js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      js.onload = function () { res(window.L); };
+      js.onerror = function () { leafletP = null; rej(new Error('leaflet')); };
+      document.head.appendChild(js);
+    });
+    return leafletP;
+  }
+  function mapError(el) { el.innerHTML = '<div class="empty">No se pudo cargar el mapa. Revisá tu conexión.</div>'; }
+  function lazyMap(el, init) {
+    if (!el) return;
+    var go = function () { loadLeaflet().then(function (L) { init(L); }, function () { mapError(el); }); };
+    if (!('IntersectionObserver' in window)) { go(); return; }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '400px' });
+    io.observe(el);
+  }
+
   function params() { return Object.fromEntries(new URLSearchParams(location.search)); }
 
   window.LS.ui = {
     icon: icon, ROOF: ROOF, card: card, esc: esc, area: area, priceHTML: priceHTML, specs: specs,
     OP: OP, OP_NAME: OP_NAME, TYPE: TYPE, TYPE_PL: TYPE_PL,
     toast: toast,
-    reveal: reveal, countUp: countUp, params: params, reduced: reduced
+    reveal: reveal, countUp: countUp, params: params, loadLeaflet: loadLeaflet, lazyMap: lazyMap, mapError: mapError, reduced: reduced
   };
 
   renderHeader();

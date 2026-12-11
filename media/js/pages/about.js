@@ -7,11 +7,11 @@
     '<li>' + icon('mail') + '<div><b>Correo</b><a href="mailto:' + A.email + '">' + A.email + '</a></div></li>' +
     '<li>' + icon('clock') + '<div><b>Horarios</b><span>' + A.hours + '</span></div></li>';
 
-  if (window.L) {
+  ui.lazyMap(document.getElementById('omap'), function (L) {
     var m = L.map('omap', { scrollWheelZoom: false }).setView([A.lat, A.lng], 15);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(m);
     L.marker([A.lat, A.lng], { icon: L.divIcon({ className: 'pin-price', html: '<span class="op--venta">Leandro Saita Propiedades</span>', iconSize: null }) }).addTo(m);
-  }
+  });
 
   document.getElementById('contact').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -29,5 +29,6 @@
   });
 })();
 window.addEventListener('load', function () {
-  if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+  var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (t) t.scrollIntoView();
 });

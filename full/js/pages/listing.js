@@ -20,7 +20,7 @@
   }
   var p = ui.params();
   KEYS.forEach(function (k) { if (p[k] !== undefined) setField(k, p[k]); });
-  if (p.sort) sortSel.value = p.sort;
+  if (p.sort && sortSel.querySelector('option[value="' + p.sort + '"]')) sortSel.value = p.sort;
   if (p.view === 'map') view = 'map';
 
   function state() {
@@ -84,7 +84,9 @@
     return '$ ' + (p.price >= 1000 ? Math.round(p.price / 1000) + 'k' : p.price);
   }
   function drawMap(list) {
-    if (!window.L) { mapEl.innerHTML = '<div class="empty">No se pudo cargar el mapa. Revisá tu conexión.</div>'; return; }
+    ui.loadLeaflet().then(function (L) { paintMap(L, list); }, function () { ui.mapError(mapEl); map = null; });
+  }
+  function paintMap(L, list) {
     if (!map) {
       map = L.map(mapEl, { scrollWheelZoom: false }).setView([-32.98, -60.8], 10);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
@@ -123,13 +125,17 @@
     var k = c.dataset.clear;
     setField(k, k === 'cur' ? 'USD' : '');
     render();
+    (chipsEl.querySelector('.chip') || countEl).focus();
   });
-  results.addEventListener('click', function (e) { if (e.target.closest('[data-reset]')) { form.reset(); } });
+  results.addEventListener('click', function (e) { if (e.target.closest('[data-reset]')) { form.reset(); countEl.focus(); } });
+  countEl.tabIndex = -1;
 
   // Drawer de filtros en móvil
   var openBtn = document.querySelector('.filters-open');
   function drawer(open) {
     filtersEl.classList.toggle('is-open', open);
+    if (open) { filtersEl.setAttribute('role', 'dialog'); filtersEl.setAttribute('aria-modal', 'true'); }
+    else { filtersEl.removeAttribute('role'); filtersEl.removeAttribute('aria-modal'); }
     document.body.classList.toggle('no-scroll', open);
     openBtn.setAttribute('aria-expanded', open);
     if (open) filtersEl.querySelector('input, select, button').focus(); else openBtn.focus();
@@ -137,7 +143,15 @@
   openBtn.addEventListener('click', function () { drawer(true); });
   filtersEl.querySelector('.filters__close').addEventListener('click', function () { drawer(false); });
   filtersEl.querySelector('.filters__apply').addEventListener('click', function () { drawer(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && filtersEl.classList.contains('is-open')) drawer(false); });
+  document.addEventListener('keydown', function (e) {
+    if (!filtersEl.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { drawer(false); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(filtersEl.querySelectorAll('button, input, select'), function (el) { return el.offsetParent !== null && !el.disabled; });
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   function debounce(fn, ms) { var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; }
 

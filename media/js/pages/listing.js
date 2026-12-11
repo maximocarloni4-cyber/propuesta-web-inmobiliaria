@@ -82,6 +82,8 @@
   var openBtn = document.querySelector('.filters-open');
   function drawer(open) {
     filtersEl.classList.toggle('is-open', open);
+    if (open) { filtersEl.setAttribute('role', 'dialog'); filtersEl.setAttribute('aria-modal', 'true'); }
+    else { filtersEl.removeAttribute('role'); filtersEl.removeAttribute('aria-modal'); }
     document.body.classList.toggle('no-scroll', open);
     openBtn.setAttribute('aria-expanded', open);
     if (open) filtersEl.querySelector('input, select, button').focus(); else openBtn.focus();
@@ -89,7 +91,15 @@
   openBtn.addEventListener('click', function () { drawer(true); });
   filtersEl.querySelector('.filters__close').addEventListener('click', function () { drawer(false); });
   filtersEl.querySelector('.filters__apply').addEventListener('click', function () { drawer(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && filtersEl.classList.contains('is-open')) drawer(false); });
+  document.addEventListener('keydown', function (e) {
+    if (!filtersEl.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { drawer(false); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(filtersEl.querySelectorAll('button, input, select'), function (el) { return el.offsetParent !== null && !el.disabled; });
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   function debounce(fn, ms) { var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; }
 

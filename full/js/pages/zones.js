@@ -17,7 +17,7 @@
 
   document.getElementById('lot-wa').href = LS.whatsappLink(D.agency.phone, 'Hola Leandro, quiero que me avisen cuando salga el loteo de Piñero.');
 
-  if (window.L) {
+  ui.lazyMap(document.getElementById('zmap'), function (L) {
     var m = L.map('zmap', { scrollWheelZoom: false }).setView([-32.98, -60.8], 10);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(m);
     var b = [];
@@ -27,5 +27,5 @@
       b.push([z.lat, z.lng]);
     });
     m.fitBounds(b, { padding: [40, 40] });
-  }
+  });
 })();

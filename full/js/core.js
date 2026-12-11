@@ -74,8 +74,9 @@
   }
 
   function createFavorites(storage) {
-    var KEY = 'ls-favs', mem = [];
+    var KEY = 'ls-favs', mem = [], memOnly = false;
     function get() {
+      if (memOnly) return mem.slice();
       try {
         var v = JSON.parse(storage.getItem(KEY) || '[]');
         return Array.isArray(v) ? v : [];
@@ -83,7 +84,7 @@
     }
     function save(list) {
       mem = list.slice();
-      try { storage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* sin storage: queda en memoria */ }
+      try { storage.setItem(KEY, JSON.stringify(list)); } catch (e) { memOnly = true; /* no se puede guardar: desde acá se usa la memoria */ }
     }
     return {
       get: get,

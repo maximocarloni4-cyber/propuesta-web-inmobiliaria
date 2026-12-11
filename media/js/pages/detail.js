@@ -31,7 +31,7 @@
     '<div class="wrap detail">' +
     '<nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><a href="propiedades.html">Propiedades</a><span aria-hidden="true">/</span><a href="propiedades.html?zone=' + encodeURIComponent(p.zone) + '">' + p.zone + '</a><span aria-hidden="true">/</span><span>Ref. ' + p.id + '</span></nav>' +
     '<div class="gallery">' + p.images.slice(0, 3).map(function (src, i) {
-      return '<button type="button" class="gallery__item" data-open="' + i + '" aria-label="Ver foto ' + (i + 1) + ' de ' + p.images.length + '"><img src="' + src + '" alt="' + esc(p.title) + ', foto ' + (i + 1) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '></button>';
+      return '<button type="button" class="gallery__item" data-open="' + i + '" aria-label="Ver foto ' + (i + 1) + ' de ' + p.images.length + '"><img src="' + src + '" srcset="' + src.replace('w=1200', 'w=640') + ' 640w, ' + src + ' 1200w" sizes="(max-width: 700px) 100vw, ' + (i ? '33vw' : '66vw') + '" width="1200" height="800" alt="' + esc(p.title) + ', foto ' + (i + 1) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '></button>';
     }).join('') +
     '<button type="button" class="gallery__all btn btn--sm" data-open="0">' + icon('expand') + 'Ver las ' + p.images.length + ' fotos</button>' +
     '</div>' +
@@ -58,11 +58,11 @@
     '</div>';
 
   // Mapa
-  if (window.L) {
+  ui.lazyMap(document.getElementById('pmap'), function (L) {
     var m = L.map('pmap', { scrollWheelZoom: false }).setView([p.lat, p.lng], 15);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(m);
     L.circle([p.lat, p.lng], { radius: 120, color: '#161719', fillColor: '#161719', fillOpacity: .2, weight: 2 }).addTo(m);
-  }
+  });
 
   // Compartir
   document.getElementById('share').addEventListener('click', function () {

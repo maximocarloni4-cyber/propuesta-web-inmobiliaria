@@ -84,6 +84,16 @@ test('favorites funciona sin localStorage y con ids viejos', () => {
   assert.deepEqual(LS.createFavorites({ getItem: k => store[k], setItem() {} }).get(), []);
 });
 
+test('favoritos: si se puede leer pero no guardar (modo privado, cuota llena), siguen funcionando en memoria', () => {
+  const store = { 'ls-favs': '["viejo"]' };
+  const fav = LS.createFavorites({ getItem: k => store[k] ?? null, setItem() { throw new Error('QuotaExceeded'); } });
+  assert.deepEqual(fav.get(), ['viejo']);
+  assert.equal(fav.toggle('nuevo'), true);
+  assert.equal(fav.has('nuevo'), true, 'el favorito nuevo tiene que quedar');
+  assert.equal(fav.toggle('viejo'), false);
+  assert.equal(fav.has('viejo'), false, 'quitar uno tiene que funcionar');
+});
+
 test('datos: cantidad, ids únicos, zonas e imágenes', () => {
   assert.ok(props.length >= 18);
   assert.equal(new Set(props.map(p => p.id)).size, props.length);
