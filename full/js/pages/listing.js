@@ -69,7 +69,9 @@
     } else {
       results.innerHTML = list.map(ui.card).join('');
     }
-    if (view === 'map') drawMap(list);
+    results.hidden = view === 'map' && list.length > 0;
+    mapEl.hidden = view !== 'map' || !list.length;
+    if (view === 'map' && list.length) drawMap(list);
 
     var q = new URLSearchParams(s);
     if (sortSel.value !== 'recent') q.set('sort', sortSel.value);

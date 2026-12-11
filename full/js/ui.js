@@ -159,6 +159,7 @@
       btn.innerHTML = icon(open ? 'x' : 'menu');
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) btn.click(); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a') && nav.classList.contains('is-open')) btn.click(); });
     var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 10); };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }

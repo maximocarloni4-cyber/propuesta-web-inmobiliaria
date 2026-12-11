@@ -86,8 +86,8 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .btn--sign:hover { background: #D39622; }
 .btn--ghost { border-color: var(--cielo); color: var(--cielo); background: transparent; }
 .btn--ghost:hover { background: var(--cielo); color: var(--blanco); }
-.btn--wa { background: #1F8F4E; color: #fff; }
-.btn--wa:hover { background: #18773F; }
+.btn--wa { background: #1A7F45; color: #fff; }
+.btn--wa:hover { background: #146637; }
 .btn--block { width: 100%; }
 .btn--sm { min-height: 40px; padding: 0 14px; font-size: .95rem; }
 .link { font-weight: 700; color: var(--cielo); text-underline-offset: 4px; text-decoration-thickness: 2px; }
@@ -119,7 +119,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .menu-btn { display: none; width: 44px; height: 44px; border: 0; background: none; color: var(--cielo); border-radius: var(--r-s); }
 .menu-btn .ico { width: 26px; height: 26px; }
 @media (max-width: 1080px) {
-  .nav { position: fixed; inset: 64px 0 auto 0; flex-direction: column; background: var(--blanco); padding: 12px 20px 24px; border-bottom: 1px solid var(--linea); box-shadow: 0 20px 30px -20px rgba(0,0,0,.3); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: .2s var(--ease); }
+  .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--blanco); padding: 12px 20px 24px; border-bottom: 1px solid var(--linea); box-shadow: 0 20px 30px -20px rgba(0,0,0,.3); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: .2s var(--ease); }
   .nav.is-open { transform: none; opacity: 1; visibility: visible; }
   .nav a { padding: 14px 8px; font-size: 1.1rem; border-bottom: 1px solid var(--linea); }
   .nav a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--trigo); padding-left: 16px; }
@@ -282,7 +282,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
 
 /* WhatsApp flotante */
-.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: #1F8F4E; color: #fff; display: grid; place-items: center; box-shadow: 0 12px 24px -8px rgba(0,0,0,.45); transition: transform .2s var(--ease); }
+.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: #1A7F45; color: #fff; display: grid; place-items: center; box-shadow: 0 12px 24px -8px rgba(0,0,0,.45); transition: transform .2s var(--ease); }
 .wa-float:hover { transform: scale(1.06); }
 .wa-float .ico { width: 30px; height: 30px; fill: currentColor; stroke: none; }
 

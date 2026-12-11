@@ -24,7 +24,7 @@
   // Tipos con cantidad
   var types = [['casa', 'home'], ['departamento', 'building'], ['terreno', 'sprout'], ['campo', 'wheat'], ['local', 'store']];
   document.getElementById('types').innerHTML = types.map(function (t) {
-    var n = props.filter(function (p) { return p.type === t[0] || (t[0] === 'departamento' && p.type === 'ph'); }).length;
+    var n = props.filter(function (p) { return p.type === t[0]; }).length;
     return '<a class="type" href="propiedades.html?type=' + t[0] + '">' + ui.icon(t[1]) + '<b>' + ui.TYPE_PL[t[0]] + '</b><span>' + n + (n === 1 ? ' propiedad' : ' propiedades') + '</span></a>';
   }).join('');
 

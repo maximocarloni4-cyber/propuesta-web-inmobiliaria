@@ -64,6 +64,7 @@
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (cur < steps.length - 1) { if (validate(cur)) show(cur + 1); return; }
     if (!validate(cur)) return;
     var f = form.elements;
     var text = 'Hola Leandro, quiero pedir una tasación.\n' + summary().map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') +

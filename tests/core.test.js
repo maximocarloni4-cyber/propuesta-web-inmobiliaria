@@ -96,3 +96,22 @@ test('datos: cantidad, ids únicos, zonas e imágenes', () => {
   assert.ok(props.every(p => ['venta', 'alquiler', 'temporario'].includes(p.operation)));
   assert.ok(props.every(p => ['USD', 'ARS'].includes(p.currency)));
 });
+
+test('sortProperties por precio no mezcla monedas (USD primero)', () => {
+  for (const key of ['price-asc', 'price-desc']) {
+    const r = LS.sortProperties(props, key);
+    const firstArs = r.findIndex(p => p.currency === 'ARS');
+    assert.ok(r.slice(firstArs).every(p => p.currency === 'ARS'), key + ' mezcla monedas');
+  }
+  const d = LS.sortProperties(props, 'price-desc').filter(p => p.currency === 'USD');
+  for (let i = 1; i < d.length; i++) assert.ok(d[i].price <= d[i - 1].price);
+});
+
+test('filterProperties busca también en características', () => {
+  const r = LS.filterProperties(props, { q: 'quincho' });
+  assert.ok(r.length > 0 && r.every(p => p.features.join(' ').toLowerCase().includes('quincho') || p.title.toLowerCase().includes('quincho')));
+});
+
+test('el teléfono de ejemplo no es un número asignable (abonado empieza con 0)', () => {
+  assert.equal(DATA.agency.phone, '5493410000000');
+});

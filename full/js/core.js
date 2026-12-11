@@ -31,16 +31,19 @@
       if (maxP !== null && p.price > maxP) return false;
       if (minR !== null && p.rooms < minR) return false;
       if (minM !== null && p.totalM2 < minM) return false;
-      if (q && norm(p.title + ' ' + p.address + ' ' + p.zone).indexOf(q) === -1) return false;
+      if (q && norm(p.title + ' ' + p.address + ' ' + p.zone + ' ' + (p.features || []).join(' ')).indexOf(q) === -1) return false;
       return true;
     });
   }
 
+  // USD primero, pesos después: nunca se comparan montos de monedas distintas.
+  function cur(p) { return p.currency === 'USD' ? 0 : 1; }
+
   function sortProperties(list, key) {
     var copy = list.slice();
     var cmp = {
-      'price-asc': function (a, b) { return a.price - b.price; },
-      'price-desc': function (a, b) { return b.price - a.price; },
+      'price-asc': function (a, b) { return cur(a) - cur(b) || a.price - b.price; },
+      'price-desc': function (a, b) { return cur(a) - cur(b) || b.price - a.price; },
       'm2-desc': function (a, b) { return b.totalM2 - a.totalM2; },
       recent: function (a, b) { return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || b.id.localeCompare(a.id); }
     }[key] || function () { return 0; };

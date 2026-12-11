@@ -33,8 +33,8 @@
 
   var agency = {
     name: 'Leandro Saita Propiedades',
-    phone: '5493415000000',
-    phoneDisplay: '+54 9 341 500-0000',
+    phone: '5493410000000', // ejemplo: reemplazar por el número real
+    phoneDisplay: '+54 9 341 000-0000',
     email: 'contacto@ejemplo-leandrosaita.com.ar',
     address: 'Av. San Martín 1250, Zavalla, Santa Fe',
     lat: -33.0203, lng: -60.8826,

@@ -21,6 +21,7 @@ for (const f of pages) {
     assert.match(h, /<meta property="og:title"/);
     assert.match(h, /<meta property="og:image"/);
     assert.match(h, /name="viewport"/);
+    assert.match(h, /<meta name="robots" content="noindex/, 'la demo no debe indexarse');
     const h1 = (h.match(/<h1[\s>]/g) || []).length;
     if (f === 'propiedad.html') assert.equal(h1, 0, 'la ficha genera su h1 por JS');
     else assert.equal(h1, 1, 'debe haber un solo h1');
