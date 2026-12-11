@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de zonas: Zavalla, Pérez, Roldán, Funes, Rosario | Leandro Saita</title>
+  <meta name="description" content="Conocé cada localidad donde trabajamos: Zavalla, Pérez, Roldán, Funes, Rosario, Piñero e Ibarlucea. Qué ofrece cada una, loteos y propiedades disponibles.">
+  <link rel="canonical" href="https://maximocarloni4-cyber.github.io/propuesta-web-inmobiliaria/full/zonas.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Leandro Saita Propiedades">
+  <meta property="og:title" content="Guía de zonas | Leandro Saita Propiedades">
+  <meta property="og:description" content="Zavalla, Pérez, Roldán, Funes, Rosario, Piñero e Ibarlucea.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=1200&h=630&q=70">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17324D">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="zonas">
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Zonas</span></nav>
+        <h1>Guía de zonas</h1>
+        <p>Siete localidades, cada una con su ritmo. Te contamos qué ofrece cada una para que elijas dónde vivir o invertir.</p>
+      </div>
+    </div>
+    <div class="wrap" style="padding-top:32px">
+      <div class="zone-index">
+        <div class="map map--zones" id="zmap" aria-label="Mapa de zonas"></div>
+        <nav class="zone-links" aria-label="Ir a una zona" id="zone-links"></nav>
+      </div>
+    </div>
+    <div id="zone-list"></div>
+
+    <section class="section section--white" aria-labelledby="lot-title">
+      <div class="wrap">
+        <div class="section-head"><div><h2 id="lot-title">Loteos y desarrollos</h2><p>Lotes con servicios y financiación propia.</p></div></div>
+        <div class="lots">
+          <article class="lot reveal">
+            <h3>Loteo Los Aromos</h3>
+            <p class="detail__addr">Zavalla · a 6 cuadras de la plaza</p>
+            <ul class="checks"><li>Lotes de 450 a 600 m²</li><li>Luz, agua y cordón cuneta</li><li>Anticipo y hasta 36 cuotas</li></ul>
+            <a class="btn btn--primary btn--sm" href="propiedades.html?q=aromos">Ver lotes disponibles</a>
+          </article>
+          <article class="lot reveal">
+            <h3>Barrio Don Mateo</h3>
+            <p class="detail__addr">Pérez · sobre Av. Las Delicias</p>
+            <ul class="checks"><li>Dúplex a estrenar</li><li>Apto crédito hipotecario</li><li>Entrega inmediata</li></ul>
+            <a class="btn btn--primary btn--sm" href="propiedades.html?q=don%20mateo">Ver unidades</a>
+          </article>
+          <article class="lot reveal">
+            <h3>Próximo lanzamiento</h3>
+            <p class="detail__addr">Piñero · 40 lotes</p>
+            <ul class="checks"><li>Preventa a precio de pozo</li><li>Lotes de 800 m²</li><li>Anotate para enterarte primero</li></ul>
+            <a class="btn btn--wa btn--sm" id="lot-wa" target="_blank" rel="noopener">Quiero que me avisen</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/zones.js"></script>
+</body>
+</html>

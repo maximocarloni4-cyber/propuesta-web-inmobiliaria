@@ -88,7 +88,7 @@
   // Formulario de consulta -> WhatsApp
   document.getElementById('ask').addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = e.target, name = f.name.value.trim(), field = f.name.closest('.field');
+    var f = e.target.elements, name = f.name.value.trim(), field = f.name.closest('.field');
     field.classList.toggle('field--error', !name);
     var err = field.querySelector('.field__err');
     if (!name) {

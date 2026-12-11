@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de crédito hipotecario | Leandro Saita Propiedades</title>
+  <meta name="description" content="Calculá la cuota de tu crédito hipotecario: valor de la propiedad, entrada, plazo y tasa. Mirá cuánto necesitás ganar para acceder.">
+  <link rel="canonical" href="https://maximocarloni4-cyber.github.io/propuesta-web-inmobiliaria/full/simulador.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Leandro Saita Propiedades">
+  <meta property="og:title" content="Simulador de crédito hipotecario | Leandro Saita">
+  <meta property="og:description" content="Calculá tu cuota y el ingreso que necesitás.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1598228723793-52759bba239c?auto=format&fit=crop&w=1200&h=630&q=70">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17324D">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="simulador">
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Simulador</span></nav>
+        <h1>Simulador de crédito hipotecario</h1>
+        <p>Mové los valores y mirá cuánto pagarías por mes. Es una guía: cada banco tiene sus condiciones.</p>
+      </div>
+    </div>
+    <div class="wrap two-col section" style="padding-top:40px">
+      <form class="sim panel" id="sim" aria-label="Datos del crédito">
+        <div class="sim__row">
+          <label for="v-price">Valor de la propiedad</label>
+          <div class="sim__val"><span>USD</span><input class="input" id="v-price" name="price" type="number" min="0" step="1000" value="90000" inputmode="numeric"></div>
+          <input type="range" id="r-price" min="10000" max="400000" step="1000" value="90000" aria-label="Valor de la propiedad en dólares">
+        </div>
+        <div class="sim__row">
+          <label for="v-down">Ahorro para la entrada</label>
+          <div class="sim__val"><input class="input" id="v-down" name="down" type="number" min="0" max="100" value="25" inputmode="numeric"><span>%</span></div>
+          <input type="range" id="r-down" min="0" max="90" step="1" value="25" aria-label="Porcentaje de entrada">
+        </div>
+        <div class="sim__row">
+          <label for="v-years">Plazo</label>
+          <div class="sim__val"><input class="input" id="v-years" name="years" type="number" min="1" max="30" value="20" inputmode="numeric"><span>años</span></div>
+          <input type="range" id="r-years" min="5" max="30" step="1" value="20" aria-label="Plazo en años">
+        </div>
+        <div class="sim__row">
+          <label for="v-rate">Tasa anual</label>
+          <div class="sim__val"><input class="input" id="v-rate" name="rate" type="number" min="0" max="40" step="0.1" value="4.5" inputmode="decimal"><span>%</span></div>
+          <input type="range" id="r-rate" min="0" max="15" step="0.1" value="4.5" aria-label="Tasa anual">
+        </div>
+        <div class="sim__row">
+          <label for="v-fx">Dólar de referencia</label>
+          <div class="sim__val"><span>$</span><input class="input" id="v-fx" name="fx" type="number" min="1" value="1450" inputmode="numeric"></div>
+          <span class="field__help">Lo usamos para mostrarte la cuota en pesos.</span>
+        </div>
+      </form>
+
+      <aside class="sim-out" aria-live="polite">
+        <p class="sim-out__label">Tu cuota mensual estimada</p>
+        <p class="sim-out__big" id="o-fee">—</p>
+        <p class="sim-out__sub" id="o-fee-usd"></p>
+        <div class="sim-bar" aria-hidden="true"><span id="o-bar-cap"></span><span id="o-bar-int"></span></div>
+        <p class="sim-legend"><span class="dot dot--cap"></span>Capital <span class="dot dot--int"></span>Intereses</p>
+        <dl class="sim-dl">
+          <div><dt>Monto del préstamo</dt><dd id="o-loan">—</dd></div>
+          <div><dt>Entrada</dt><dd id="o-down">—</dd></div>
+          <div><dt>Total a devolver</dt><dd id="o-total">—</dd></div>
+          <div><dt>Ingreso familiar sugerido</dt><dd id="o-income">—</dd></div>
+        </dl>
+        <p class="note">Calculado con sistema francés y cuota de hasta el 25 % del ingreso. Los créditos UVA se actualizan por inflación. Valores orientativos.</p>
+        <a class="btn btn--sign btn--block" href="propiedades.html?op=venta">Ver propiedades en venta</a>
+      </aside>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/simulator.js"></script>
+</body>
+</html>
