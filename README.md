@@ -4,12 +4,12 @@ Demo de tres niveles de sitio web para una inmobiliaria de Zavalla (Santa Fe). T
 
 - `index.html`: portada con los tres planes.
 - `full/`: versión Full (8 páginas).
-- `media/`: versión Media (6 páginas).
+- `media/`: versión Media (inicio de una página + catálogo y ficha).
 - `simple/`: próximamente.
 
 ## Versión Media
 
-Copia autocontenida de la Full sin favoritos, comparador, simulador, mapa en el listado, tasación por pasos, loteos, cartel animado, JSON-LD ni sitemap. Filtros por operación, tipo, zona y precio; tasación en un solo formulario que llega por WhatsApp. Detalle en `docs/superpowers/specs/2026-12-11-leandro-saita-media-design.md`.
+Copia autocontenida de la Full sin favoritos, comparador, simulador, mapa en el listado, tasación por pasos, loteos, cartel animado, JSON-LD ni sitemap. El inicio reúne tasación, zonas, nosotros y contacto; aparte quedan el catálogo (filtros por operación, tipo, zona y precio) y la ficha de cada propiedad. Detalle en `docs/superpowers/specs/2026-12-11-leandro-saita-media-design.md`.
 
 ## Versión Full
 

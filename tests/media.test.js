@@ -8,8 +8,8 @@ const exists = fs.existsSync(dir);
 const pages = exists ? fs.readdirSync(dir).filter(f => f.endsWith('.html')) : [];
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
 
-test('la Media tiene sus 6 páginas', () => {
-  assert.deepEqual(pages.sort(), ['index.html', 'nosotros.html', 'propiedad.html', 'propiedades.html', 'tasaciones.html', 'zonas.html']);
+test('la Media es un inicio de una página más el catálogo y la ficha', () => {
+  assert.deepEqual(pages.sort(), ['index.html', 'propiedad.html', 'propiedades.html']);
 });
 
 for (const f of pages) {
@@ -29,6 +29,14 @@ for (const f of pages) {
     for (const m of h.matchAll(/src="(js\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(dir, m[1])), f + ' carga ' + m[1]);
   });
 }
+
+test('el inicio de la Media tiene tasación, zonas, nosotros y contacto', () => {
+  const h = read('index.html');
+  for (const id of ['tasacion', 'zonas', 'nosotros', 'contacto']) assert.match(h, new RegExp('id="' + id + '"'), 'falta #' + id);
+  for (const id of ['appraisal', 'contact', 'omap']) assert.match(h, new RegExp('id="' + id + '"'), 'falta #' + id);
+  const ids = [...h.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length, 'ids repetidos');
+});
 
 test('el JS de la Media no enlaza a páginas que no existen', () => {
   const js = fs.readdirSync(path.join(dir, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)
