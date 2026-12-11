@@ -26,6 +26,7 @@
   function state() {
     var fd = new FormData(form), s = {};
     KEYS.forEach(function (k) { var v = (fd.get(k) || '').trim(); if (v) s[k] = v; });
+    if (!s.min && !s.max) delete s.cur;
     return s;
   }
 
