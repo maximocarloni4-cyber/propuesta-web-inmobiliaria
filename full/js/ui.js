@@ -136,7 +136,10 @@
     ['zonas', 'zonas.html', 'Zonas'], ['simulador', 'simulador.html', 'Simulador'],
     ['nosotros', 'nosotros.html', 'Nosotros'], ['contacto', 'nosotros.html#contacto', 'Contacto']
   ];
-  var brand = '<span class="brand__sign" aria-hidden="true">LS</span><span class="brand__text"><b>Leandro Saita</b><span>Propiedades · Zavalla</span></span>';
+  // Siluetas de la vidriera del local: edificios, luna y estrellas.
+  var SKYLINE = '<svg viewBox="0 0 1200 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path class="sk-line" d="M0 96 V56 H50 V68 H108 V62 H150 V44 H192 V68 H258 V20 H316 V44 H366 V44 H424 V68 H482 V50 H540 V68 H590 V62 H632 V50 H698 V50 H732 V50 H766 V44 H832 V50 H882 V44 H940 V56 H974 V50 H1000 V68 H1066 V32 H1108 V56 H1174 V56 H1200 V96"/><path class="sk-win" d="M7 64h4v5h-4zM18 64h4v5h-4zM40 64h4v5h-4zM29 76h4v5h-4zM40 76h4v5h-4zM57 76h4v5h-4zM79 76h4v5h-4zM115 82h4v5h-4zM137 82h4v5h-4zM157 52h4v5h-4zM168 52h4v5h-4zM179 64h4v5h-4zM168 76h4v5h-4zM179 76h4v5h-4zM221 76h4v5h-4zM232 76h4v5h-4zM276 28h4v5h-4zM287 28h4v5h-4zM298 28h4v5h-4zM276 40h4v5h-4zM287 40h4v5h-4zM298 40h4v5h-4zM265 52h4v5h-4zM276 52h4v5h-4zM298 52h4v5h-4zM265 64h4v5h-4zM276 64h4v5h-4zM287 64h4v5h-4zM265 76h4v5h-4zM287 76h4v5h-4zM356 52h4v5h-4zM345 64h4v5h-4zM323 76h4v5h-4zM395 52h4v5h-4zM373 64h4v5h-4zM395 64h4v5h-4zM406 64h4v5h-4zM373 76h4v5h-4zM395 76h4v5h-4zM431 76h4v5h-4zM442 76h4v5h-4zM453 76h4v5h-4zM464 76h4v5h-4zM489 70h4v5h-4zM500 70h4v5h-4zM511 70h4v5h-4zM522 70h4v5h-4zM500 82h4v5h-4zM522 82h4v5h-4zM547 76h4v5h-4zM558 76h4v5h-4zM580 76h4v5h-4zM608 82h4v5h-4zM650 58h4v5h-4zM661 58h4v5h-4zM672 58h4v5h-4zM683 58h4v5h-4zM639 70h4v5h-4zM661 70h4v5h-4zM672 70h4v5h-4zM639 82h4v5h-4zM661 82h4v5h-4zM705 58h4v5h-4zM716 58h4v5h-4zM716 82h4v5h-4zM739 58h4v5h-4zM739 70h4v5h-4zM750 70h4v5h-4zM739 82h4v5h-4zM773 52h4v5h-4zM795 52h4v5h-4zM806 52h4v5h-4zM773 64h4v5h-4zM817 64h4v5h-4zM784 76h4v5h-4zM806 76h4v5h-4zM839 58h4v5h-4zM850 58h4v5h-4zM861 58h4v5h-4zM872 70h4v5h-4zM839 82h4v5h-4zM850 82h4v5h-4zM872 82h4v5h-4zM922 52h4v5h-4zM889 64h4v5h-4zM911 64h4v5h-4zM900 76h4v5h-4zM922 76h4v5h-4zM947 64h4v5h-4zM958 64h4v5h-4zM947 76h4v5h-4zM981 58h4v5h-4zM981 82h4v5h-4zM1018 76h4v5h-4zM1029 76h4v5h-4zM1051 76h4v5h-4zM1084 40h4v5h-4zM1084 52h4v5h-4zM1095 52h4v5h-4zM1095 64h4v5h-4zM1073 76h4v5h-4zM1084 76h4v5h-4zM1137 64h4v5h-4zM1159 64h4v5h-4zM1115 76h4v5h-4zM1126 76h4v5h-4zM1159 76h4v5h-4zM1181 64h4v5h-4zM1214 64h4v5h-4zM1225 64h4v5h-4zM1181 76h4v5h-4zM1192 76h4v5h-4zM1214 76h4v5h-4zM1225 76h4v5h-4z"/><path class="sk-moon" d="M66 8a12 12 0 1 0 12 18 10 10 0 1 1-12-18z"/><g class="sk-star"><circle cx="140" cy="14" r="1.4"/><circle cx="310" cy="6" r="1.4"/><circle cx="520" cy="18" r="1.4"/><circle cx="690" cy="8" r="1.4"/><circle cx="880" cy="16" r="1.4"/><circle cx="1010" cy="5" r="1.4"/><circle cx="1130" cy="20" r="1.4"/><circle cx="420" cy="30" r="1.4"/><circle cx="780" cy="30" r="1.4"/></g></svg>';
+  var ROOF = '<svg class="logo__roof" viewBox="0 0 100 30" aria-hidden="true"><path d="M4 28 L40 5 L62 14.4 V8 H70 V17.8 L96 28"/></svg>';
+  var brand = '<span class="logo">' + ROOF + '<span class="logo__name">LEANDRO<br>SAITA</span><span class="logo__band">INMOBILIARIA</span></span>';
 
   function renderHeader() {
     var el = document.getElementById('site-header');
@@ -167,7 +170,7 @@
   function renderFooter() {
     var el = document.getElementById('site-footer');
     if (!el) return;
-    el.outerHTML = '<footer class="footer"><div class="wrap"><div class="footer__grid">' +
+    el.outerHTML = '<footer class="footer"><div class="skyline">' + SKYLINE + '</div><div class="wrap"><div class="footer__grid">' +
       '<div><a class="brand" href="index.html">' + brand + '</a><p style="margin-top:16px">Compra, venta, alquiler y tasaciones en Zavalla, Pérez, Roldán, Funes, Rosario y la región.</p>' +
       '<div class="social"><a href="' + A.instagram + '" aria-label="Instagram" target="_blank" rel="noopener">' + icon('instagram') + '</a><a href="' + A.facebook + '" aria-label="Facebook" target="_blank" rel="noopener">' + icon('facebook') + '</a></div></div>' +
       '<div><h3>Propiedades</h3><ul><li><a href="propiedades.html?op=venta">En venta</a></li><li><a href="propiedades.html?op=alquiler">En alquiler</a></li><li><a href="propiedades.html?op=temporario">Temporarios</a></li><li><a href="propiedades.html?type=terreno">Terrenos y lotes</a></li><li><a href="propiedades.html?type=campo">Campos</a></li></ul></div>' +
@@ -180,7 +183,7 @@
   function params() { return Object.fromEntries(new URLSearchParams(location.search)); }
 
   window.LS.ui = {
-    icon: icon, card: card, esc: esc, area: area, priceHTML: priceHTML, specs: specs,
+    icon: icon, ROOF: ROOF, card: card, esc: esc, area: area, priceHTML: priceHTML, specs: specs,
     OP: OP, OP_NAME: OP_NAME, TYPE: TYPE, TYPE_PL: TYPE_PL,
     bindFavButtons: bindFavButtons, updateFavCount: updateFavCount, toast: toast,
     reveal: reveal, countUp: countUp, params: params, reduced: reduced

@@ -76,7 +76,7 @@
   if (window.L) {
     var m = L.map('pmap', { scrollWheelZoom: false }).setView([p.lat, p.lng], 15);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(m);
-    L.circle([p.lat, p.lng], { radius: 120, color: '#17324D', fillColor: '#E3A62F', fillOpacity: .45, weight: 2 }).addTo(m);
+    L.circle([p.lat, p.lng], { radius: 120, color: '#161719', fillColor: '#161719', fillOpacity: .2, weight: 2 }).addTo(m);
   }
 
   // Compartir
