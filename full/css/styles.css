@@ -38,7 +38,7 @@ body {
   background: var(--papel);
   -webkit-font-smoothing: antialiased;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; }
 a { color: var(--fachada); }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -96,15 +96,13 @@ p { margin: 0 0 1em; max-width: 68ch; }
 /* Header: negro como la fachada del local, con el logo en blanco */
 .header { position: sticky; top: 0; z-index: 50; background: var(--noche); color: #fff; transition: box-shadow .25s; }
 .header.is-scrolled { box-shadow: 0 8px 24px -14px rgba(0, 0, 0, .7); }
-.header__in { display: flex; align-items: center; gap: 24px; height: 84px; transition: height .25s var(--ease); }
-.header.is-scrolled .header__in { height: 72px; }
+.header__in { display: flex; align-items: center; gap: 24px; height: 84px; }
 .brand { display: inline-flex; text-decoration: none; color: #fff; }
 .logo { display: inline-grid; justify-items: center; gap: 2px; color: #fff; line-height: 1; }
 .logo__roof { width: 66px; height: 22px; stroke: currentColor; fill: none; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
 .logo__name { display: grid; justify-items: center; font-family: 'Dosis', var(--f); font-weight: 600; font-size: 1.12rem; letter-spacing: .01em; line-height: .92; }
 .logo__saita { letter-spacing: .38em; margin-right: -.38em; }
 .logo__band { margin-top: 3px; background: #fff; color: var(--noche); font-family: 'Dosis', var(--f); font-weight: 600; font-size: .58rem; letter-spacing: .2em; padding: 1px 5px 0 7px; }
-.header.is-scrolled .logo__roof { height: 17px; }
 .nav { display: flex; gap: 4px; margin-left: auto; }
 .nav a { padding: 10px 12px; text-decoration: none; color: #E6E6E4; font-weight: 600; border-radius: var(--r-s); transition: background .15s, color .15s; }
 .nav a:hover { background: rgba(255,255,255,.08); color: #fff; }

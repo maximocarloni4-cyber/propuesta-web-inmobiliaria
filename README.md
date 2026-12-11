@@ -5,7 +5,11 @@ Demo de tres niveles de sitio web para una inmobiliaria de Zavalla (Santa Fe). T
 - `index.html`: portada con los tres planes.
 - `full/`: versión Full (8 páginas).
 - `media/`: versión Media (inicio de una página + catálogo y ficha).
-- `simple/`: próximamente.
+- `simple/`: versión Simple (una sola página, sin JavaScript).
+
+## Versión Simple
+
+Una página estática: inicio, 12 propiedades con botón de WhatsApp que lleva la referencia, servicios y contacto con mapa embebido de OpenStreetMap. Sin JavaScript. Detalle en `docs/superpowers/specs/2026-12-11-leandro-saita-simple-design.md`.
 
 ## Versión Media
 
