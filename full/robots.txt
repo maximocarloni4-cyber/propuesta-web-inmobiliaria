@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maximocarloni4-cyber.github.io/propuesta-web-inmobiliaria/full/sitemap.xml
