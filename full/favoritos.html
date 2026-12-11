@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis favoritos y comparador | Leandro Saita Propiedades</title>
+  <meta name="description" content="Guardá las propiedades que te gustan, comparalas lado a lado y mandanos tu selección por WhatsApp.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://maximocarloni4-cyber.github.io/propuesta-web-inmobiliaria/full/favoritos.html">
+  <meta property="og:title" content="Mis favoritos | Leandro Saita Propiedades">
+  <meta property="og:description" content="Compará propiedades y mandá tu selección por WhatsApp.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1598228723793-52759bba239c?auto=format&fit=crop&w=1200&h=630&q=70">
+  <meta name="theme-color" content="#17324D">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="favoritos">
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Favoritos</span></nav>
+        <h1>Mis favoritos</h1>
+        <p>Marcá hasta 3 propiedades para compararlas, o mandanos toda tu selección por WhatsApp.</p>
+      </div>
+    </div>
+    <div class="wrap section" style="padding-top:32px">
+      <div class="toolbar" id="fav-toolbar" hidden>
+        <p class="toolbar__count" id="fav-count" aria-live="polite"></p>
+        <div class="toolbar__right">
+          <button class="btn btn--primary btn--sm" type="button" id="compare-btn" disabled>Comparar (0)</button>
+          <a class="btn btn--wa btn--sm" id="send-all" target="_blank" rel="noopener">Enviar selección por WhatsApp</a>
+        </div>
+      </div>
+      <div class="grid" id="fav-grid"></div>
+      <section class="compare" id="compare" aria-labelledby="cmp-title" hidden>
+        <div class="section-head"><h2 id="cmp-title">Comparación</h2><button class="btn btn--ghost btn--sm" type="button" id="compare-close">Cerrar comparación</button></div>
+        <div class="compare__scroll" tabindex="0" role="region" aria-label="Tabla comparativa"><table id="compare-table"></table></div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/favorites.js"></script>
+</body>
+</html>
