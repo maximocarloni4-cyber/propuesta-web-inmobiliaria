@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow"><!-- demo: quitar al publicar -->
+  <title>Tasaciones sin cargo en Zavalla, Pérez y Rosario | Leandro Saita</title>
+  <meta name="description" content="Pedí la tasación de tu casa, departamento, terreno o campo en Zavalla, Pérez, Roldán, Funes o Rosario. Te respondemos en 48 horas, sin cargo.">
+  <link rel="canonical" href="https://maximocarloni4-cyber.github.io/propuesta-web-inmobiliaria/media/tasaciones.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Leandro Saita Propiedades">
+  <meta property="og:title" content="Tasaciones sin cargo | Leandro Saita Propiedades">
+  <meta property="og:description" content="Sabé cuánto vale tu propiedad con datos reales de la zona.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1598228723793-52759bba239c?auto=format&fit=crop&w=1200&h=630&q=70">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#161719">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Dosis:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="tasaciones">
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Tasaciones</span></nav>
+        <h1>¿Cuánto vale tu propiedad?</h1>
+        <p>Completá el formulario y en 48 horas te mandamos una tasación con valores reales de la zona. Sin cargo.</p>
+      </div>
+    </div>
+    <div class="wrap two-col section" style="padding-top:40px">
+      <form class="panel" id="appraisal" novalidate aria-labelledby="ap-title">
+        <h2 id="ap-title">Contanos qué querés tasar</h2>
+        <div class="form-grid">
+          <div class="field"><label for="t-kind">Tipo de propiedad</label><select class="select" id="t-kind" name="kind" required><option value="">Elegí una opción</option><option>Casa</option><option>Departamento</option><option>PH</option><option>Terreno</option><option>Campo</option><option>Local</option></select><span class="field__err" hidden>Elegí el tipo de propiedad.</span></div>
+          <div class="field"><label for="t-goal">¿Para qué?</label><select class="select" id="t-goal" name="goal"><option>Para vender</option><option>Para alquilar</option><option>Solo quiero saber</option></select></div>
+          <div class="field"><label for="t-zone">Localidad</label><select class="select" id="t-zone" name="zone" required><option value="">Elegí una localidad</option></select><span class="field__err" hidden>Elegí la localidad.</span></div>
+          <div class="field"><label for="t-addr">Dirección o barrio</label><input class="input" id="t-addr" name="addr" autocomplete="street-address" placeholder="Ej.: Belgrano 640"></div>
+          <div class="field"><label for="t-tot">Superficie total (m²)</label><input class="input" id="t-tot" name="tot" type="number" min="1" inputmode="numeric"></div>
+          <div class="field"><label for="t-extra">Algo más</label><input class="input" id="t-extra" name="extra" placeholder="Ambientes, pileta, escritura…"></div>
+          <div class="field"><label for="t-name">Nombre</label><input class="input" id="t-name" name="name" required autocomplete="name"><span class="field__err" hidden>Escribí tu nombre.</span></div>
+          <div class="field"><label for="t-tel">Teléfono o WhatsApp</label><input class="input" id="t-tel" name="tel" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +\(\)\-]{8,}"><span class="field__err" hidden>Escribí un teléfono de al menos 8 números.</span></div>
+        </div>
+        <button class="btn btn--wa btn--block" type="submit" style="margin-top:24px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M12.05 21.5a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.44 9.43zm8.02-17.45A11.26 11.26 0 0 0 12.05.75C5.8.75.7 5.84.7 12.1c0 2 .52 3.95 1.52 5.67L.6 23.65l6.02-1.58a11.3 11.3 0 0 0 5.42 1.38c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.02z"/></svg>Enviar pedido por WhatsApp</button>
+      </form>
+
+      <aside class="side-info">
+        <h2>Cómo tasamos</h2>
+        <ol class="process">
+          <li><b>Nos contás qué tenés</b><span>Con este formulario o por WhatsApp.</span></li>
+          <li><b>Visitamos la propiedad</b><span>Coordinamos el día que te quede cómodo.</span></li>
+          <li><b>Te mandamos el informe</b><span>Con valores de operaciones reales de la zona y un precio sugerido.</span></li>
+        </ol>
+        <p class="note">La tasación no tiene costo ni te compromete a vender con nosotros.</p>
+      </aside>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/appraisal.js"></script>
+</body>
+</html>

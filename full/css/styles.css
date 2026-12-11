@@ -1,5 +1,5 @@
 /* Leandro Saita Propiedades — Full
-   Paleta pampa: cielo (azul), trigo (amarillo cartel), pasto (verde). Tipografía Archivo con ancho variable. */
+   Paleta del local: negro de la fachada y blanco del logo. Tipografías Archivo (ancho variable) y Dosis (logo). */
 :root {
   --fachada: #2A2B2E;   /* gris carbón del frente del local */
   --noche: #161719;     /* negro de la vidriera */
@@ -100,10 +100,11 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .header.is-scrolled .header__in { height: 72px; }
 .brand { display: inline-flex; text-decoration: none; color: #fff; }
 .logo { display: inline-grid; justify-items: center; gap: 2px; color: #fff; line-height: 1; }
-.logo__roof { width: 64px; height: 18px; stroke: currentColor; fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-.logo__name { font-weight: 800; font-stretch: 100%; font-size: 1.02rem; letter-spacing: .02em; text-align: center; line-height: .98; }
-.logo__band { margin-top: 3px; background: #fff; color: var(--noche); font-weight: 700; font-size: .56rem; letter-spacing: .14em; padding: 2px 6px 1px; }
-.header.is-scrolled .logo__roof { height: 14px; }
+.logo__roof { width: 66px; height: 22px; stroke: currentColor; fill: none; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+.logo__name { display: grid; justify-items: center; font-family: 'Dosis', var(--f); font-weight: 600; font-size: 1.12rem; letter-spacing: .01em; line-height: .92; }
+.logo__saita { letter-spacing: .38em; margin-right: -.38em; }
+.logo__band { margin-top: 3px; background: #fff; color: var(--noche); font-family: 'Dosis', var(--f); font-weight: 600; font-size: .58rem; letter-spacing: .2em; padding: 1px 5px 0 7px; }
+.header.is-scrolled .logo__roof { height: 17px; }
 .nav { display: flex; gap: 4px; margin-left: auto; }
 .nav a { padding: 10px 12px; text-decoration: none; color: #E6E6E4; font-weight: 600; border-radius: var(--r-s); transition: background .15s, color .15s; }
 .nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
@@ -144,7 +145,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .cartel::before, .cartel::after { content: ''; position: absolute; top: -40px; width: 2px; height: 42px; background: rgba(255,255,255,.75); }
 .cartel::before { left: 34px; } .cartel::after { right: 34px; }
 .cartel__board { background: var(--noche); color: #fff; padding: 18px 18px 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 30px 40px -20px rgba(0,0,0,.7); text-align: center; display: grid; justify-items: center; }
-.cartel .logo__roof { width: 92px; height: 26px; }
+.cartel .logo__roof { width: 96px; height: 32px; }
 .cartel__op { display: block; font-size: 2.7rem; font-weight: 900; font-stretch: 120%; line-height: .95; letter-spacing: .01em; margin-top: 4px; }
 .cartel__name { display: block; margin-top: 10px; background: #fff; color: var(--noche); padding: 4px 10px 3px; font-weight: 800; font-size: .82rem; letter-spacing: .08em; }
 .cartel__tel { display: block; font-weight: 700; font-size: .95rem; margin-top: 8px; color: #E6E6E4; }

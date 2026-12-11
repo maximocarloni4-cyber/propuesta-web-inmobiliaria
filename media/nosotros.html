@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow"><!-- demo: quitar al publicar -->
+  <title>Nosotros y contacto | Leandro Saita Propiedades, Zavalla</title>
+  <meta name="description" content="Inmobiliaria de Zavalla con más de 15 años en la región. Conocé al equipo, nuestra historia y cómo contactarnos: WhatsApp, teléfono y oficina en Av. San Martín.">
+  <link rel="canonical" href="https://maximocarloni4-cyber.github.io/propuesta-web-inmobiliaria/media/nosotros.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Leandro Saita Propiedades">
+  <meta property="og:title" content="Nosotros | Leandro Saita Propiedades">
+  <meta property="og:description" content="Más de 15 años vendiendo y alquilando en Zavalla y la región.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&h=630&q=70">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#161719">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Dosis:wght@500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="nosotros">
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Nosotros</span></nav>
+        <h1>Somos de Zavalla</h1>
+        <p>Una inmobiliaria chica, con trato directo, que conoce cada cuadra de la región.</p>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="hist-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="hist-title">Nuestra historia</h2>
+          <p class="lead">Leandro empezó vendiendo lotes en Zavalla en 2010, con una oficina de dos escritorios frente a la plaza.</p>
+          <p>Hoy acompañamos compras, ventas y alquileres en siete localidades, pero seguimos trabajando igual: atendemos el teléfono, mostramos cada propiedad en persona y te explicamos todo antes de firmar.</p>
+          <p>Estamos matriculados en el Colegio de Corredores Inmobiliarios de Santa Fe y trabajamos con escribanos y gestores de la zona.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=70" alt="Oficina de la inmobiliaria" loading="lazy" width="1000" height="750">
+      </div>
+    </section>
+
+    <section class="section section--white" aria-labelledby="time-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="time-title">Cómo llegamos hasta acá</h2></div>
+        <ol class="timeline">
+          <li class="reveal"><b>2010</b><span>Primera oficina en Zavalla. Los primeros lotes de Los Aromos.</span></li>
+          <li class="reveal"><b>2014</b><span>Sumamos alquileres y administración de propiedades.</span></li>
+          <li class="reveal"><b>2018</b><span>Empezamos a operar en Pérez, Roldán y Funes.</span></li>
+          <li class="reveal"><b>2022</b><span>Oficina nueva sobre Av. San Martín y equipo de tres personas.</span></li>
+          <li class="reveal"><b>2026</b><span>Más de 640 operaciones cerradas en siete localidades.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="team-title">El equipo</h2></div>
+        <div class="team">
+          <article class="person reveal"><span class="avatar" aria-hidden="true">LS</span><h3>Leandro Saita</h3><p>Corredor inmobiliario. Ventas, tasaciones y campos.</p></article>
+          <article class="person reveal"><span class="avatar avatar--b" aria-hidden="true">MR</span><h3>Micaela Ríos</h3><p>Alquileres y administración. Tu contacto si sos inquilino o propietario.</p></article>
+          <article class="person reveal"><span class="avatar avatar--c" aria-hidden="true">TP</span><h3>Tomás Peralta</h3><p>Atención al cliente y visitas en Pérez, Roldán y Funes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="contacto" aria-labelledby="ct-title">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="ct-title">Contacto</h2>
+          <p class="lead">Escribinos y te respondemos en el día.</p>
+          <form class="contact-form panel" id="contact" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="k-name">Nombre</label><input class="input" id="k-name" name="name" required autocomplete="name"><span class="field__err" hidden>Escribí tu nombre.</span></div>
+              <div class="field"><label for="k-tel">Teléfono</label><input class="input" id="k-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+            </div>
+            <div class="field"><label for="k-topic">Motivo</label><select class="select" id="k-topic" name="topic"><option>Quiero comprar</option><option>Quiero vender</option><option>Quiero alquilar</option><option>Tengo una propiedad para alquilar</option><option>Otra consulta</option></select></div>
+            <div class="field"><label for="k-msg">Mensaje</label><textarea class="textarea" id="k-msg" name="msg" required></textarea><span class="field__err" hidden>Contanos en qué te podemos ayudar.</span></div>
+            <button class="btn btn--wa" type="submit">Enviar por WhatsApp</button>
+          </form>
+        </div>
+        <div>
+          <ul class="contact-list" id="contact-list"></ul>
+          <div class="map map--sm" id="omap" aria-label="Ubicación de la oficina"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/about.js"></script>
+</body>
+</html>
