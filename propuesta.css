@@ -26,12 +26,17 @@ h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 800; font-stretch: 120%
 .plan li::before { content: ''; position: absolute; left: 0; top: .55em; width: 9px; height: 9px; background: var(--trigo); }
 .plan li:has(b)::before { display: none; }
 .plan li:has(b) { padding-left: 0; }
-.plan__price { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--linea); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.plan__price b { font-size: 2rem; font-weight: 900; font-stretch: 120%; color: var(--cielo-2); }
-.plan__price span { color: var(--niebla); }
+.plan__price { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--linea); display: grid; gap: 2px; }
+.plan__price b { font-size: 2rem; font-weight: 900; font-stretch: 120%; color: var(--cielo-2); line-height: 1.15; }
+.plan__price small { font-size: .98rem; color: var(--niebla); }
+.plan__price strong { color: var(--tinta); }
 .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 50px; margin-top: 16px; border-radius: 4px; background: var(--cielo); color: #fff; font-weight: 700; text-decoration: none; transition: background .2s; }
 .btn:hover { background: var(--cielo-2); }
 .btn--off { background: var(--linea); color: var(--niebla); cursor: default; }
 .btn--off:hover { background: var(--linea); }
-.foot { color: var(--niebla); font-size: .92rem; padding-bottom: 48px; margin: 0; }
-@media (max-width: 980px) { .plans { grid-template-columns: 1fr; max-width: 560px; } }
+.cond { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-block: 16px 56px; }
+.cond section { background: #fff; border-radius: 14px; padding: 24px 26px; border: 1px solid var(--linea); }
+.cond h3 { font-size: 1.15rem; font-weight: 800; font-stretch: 115%; color: var(--cielo-2); margin: 0 0 12px; }
+.cond ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .97rem; color: var(--niebla); }
+.cond b { color: var(--tinta); }
+@media (max-width: 980px) { .plans, .cond { grid-template-columns: 1fr; max-width: 560px; } }
